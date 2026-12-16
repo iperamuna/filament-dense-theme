@@ -1,8 +1,8 @@
 # Filament Dense Theme
 
-[![Latest Version on Packagist](https://img.shields.io/packagist/v/iperamuna/filament-dense-theme.svg?style=flat-square)](https://packagist.org/packages/iperamuna/filament-dense-theme)
-[![Total Downloads](https://img.shields.io/packagist/dt/iperamuna/filament-dense-theme.svg?style=flat-square)](https://packagist.org/packages/iperamuna/filament-dense-theme)
-[![PHP Version](https://img.shields.io/packagist/php-v/iperamuna/filament-dense-theme.svg?style=flat-square)](https://packagist.org/packages/iperamuna/filament-dense-theme)
+[![Latest Release](https://img.shields.io/github/v/release/iperamuna/filament-dense-theme?style=flat-square&label=release)](https://github.com/iperamuna/filament-dense-theme/releases)
+[![Filament](https://img.shields.io/badge/Filament-v4%20%7C%20v5-f59e0b?style=flat-square)](https://filamentphp.com)
+[![PHP](https://img.shields.io/badge/PHP-%5E8.2-777BB4?style=flat-square)](https://php.net)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg?style=flat-square)](https://github.com/iperamuna/filament-dense-theme/blob/main/LICENSE)
 
 A refined, high-density theme and ergonomics plugin for **Filament v4** and **Filament v5** built for data-heavy operational, billing, and SaaS admin panels—supporting both **light mode** and **dark mode** out of the box without overriding your brand colors, fonts, or icons.
@@ -24,11 +24,7 @@ A refined, high-density theme and ergonomics plugin for **Filament v4** and **Fi
 
 ### 1. Require via Composer
 
-```bash
-composer require iperamuna/filament-dense-theme
-```
-
-If installing before Packagist syncs or directly from GitHub:
+Add the GitHub VCS repository to your project's `composer.json` and install `^1.0`:
 
 ```json
 {
@@ -43,6 +39,14 @@ If installing before Packagist syncs or directly from GitHub:
     }
 }
 ```
+
+Then run:
+
+```bash
+composer update iperamuna/filament-dense-theme
+```
+
+> Or, once registered on [Packagist](https://packagist.org/packages/submit): `composer require iperamuna/filament-dense-theme`
 
 ### 2. Import the Theme Stylesheet
 
