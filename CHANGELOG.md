@@ -5,6 +5,17 @@ All notable changes to `filament-dense-theme` will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [v1.1.0] - 2026-12-17
+
+### Added
+
+- **Runtime Layout & Padding Controls**: Added CSS tokens and fluent Closure-capable methods on `DenseThemePlugin`:
+  - `->panelPaddingX(...)` (`--dense-theme-panel-px`) for whole panel left & right padding
+  - `->panelMaxWidth(...)` (`--dense-theme-panel-max-w`) for optional centered panel max-width
+  - `->contentPaddingX(...)` (`--dense-theme-content-px`) & `->contentPaddingY(...)` (`--dense-theme-content-py`) for page content horizontal & vertical padding
+  - `->sectionGap(...)`, `->cardPadding(...)`, `->cellPaddingY(...)`, `->topbarHeight(...)`, `->cardRadius(...)`, `->controlRadius(...)`, `->density(...)` (`'ultra' | 'compact' | 'comfortable'`), and `->stripedRows(...)`
+- **Reusable Settings Form Schema (`DenseThemeSchema::fields()`)**: Ready-made Filament Form controls so any admin panel or settings page can expose live layout, padding, density, radius, and striped table customization.
+
 ## [v1.0.1] - 2026-12-17
 
 ### Added & Improved

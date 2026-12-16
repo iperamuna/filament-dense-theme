@@ -81,17 +81,40 @@ public function panel(Panel $panel): Panel
 
 ### Fluent Plugin Options
 
+Every option accepts a static value or a `Closure` evaluated at render time (for example reading from database settings):
+
 ```php
 DenseThemePlugin::make()
-    ->fullWidth(true)                 // Use Width::Full content width (default: true)
+    ->density('compact')              // Presets: 'ultra', 'compact', 'comfortable'
+    ->panelPaddingX('0px')            // Left & right outer padding around the whole panel
+    ->panelMaxWidth('none')           // Optional max width (e.g. '1600px', '1440px', 'none')
+    ->contentPaddingX('20px')         // Left & right padding on page content
+    ->contentPaddingY('18px')         // Top & bottom padding on page content
+    ->sectionGap('18px')              // Vertical gap between sections and widgets
+    ->cardPadding('16px')             // Internal card & widget padding
+    ->cellPaddingY('7px')             // Table row vertical padding
+    ->topbarHeight('52px')            // Sticky topbar height
     ->sidebarWidth('15.75rem')        // Narrower desktop sidebar (default: '15.75rem')
     ->collapsibleSidebar(true)        // Desktop collapsible icon sidebar (default: true)
+    ->cardRadius('10px')              // Card, table & modal corner radius
+    ->controlRadius('7px')            // Button, input & tab corner radius
+    ->stripedRows(false)              // Subtle alternating table row tint (light & dark safe)
     ->defaultPageSize(25)             // Default table rows per page (null to keep Filament default)
     ->spaMode(true, prefetch: true)   // Enable SPA mode with hover prefetching if not set
     ->searchDebounce('500ms')         // Debounce table search inputs
     ->simplePagination(false)         // Set true to skip COUNT(*) queries on huge tables
-    ->deferTableLoading(false)        // Set true to defer initial table SQL until loaded
-    ->ultraDense();                   // Optional extra-tight density tokens
+    ->deferTableLoading(false);       // Set true to defer initial table SQL until loaded
+```
+
+### Reusable Settings Schema (`DenseThemeSchema`)
+
+Drop `DenseThemeSchema::fields()` into any Filament settings form or resource page to let admins customize layout, padding, density, radii, and striped rows from the UI:
+
+```php
+use Iperamuna\FilamentDenseTheme\Support\DenseThemeSchema;
+
+// Inside your Settings page schema:
+...DenseThemeSchema::fields()
 ```
 
 ### Customizing CSS Tokens
@@ -112,6 +135,11 @@ Override any token via `->tokens([...])` on the plugin or directly inside CSS af
 
 | Token | Controls | Default |
 | --- | --- | --- |
+| `--dense-theme-panel-px` | Whole panel left & right padding | `0px` |
+| `--dense-theme-panel-max-w` | Whole panel max width | `none` |
+| `--dense-theme-content-px` | Page content left & right padding | `1.25rem` |
+| `--dense-theme-content-py` | Page content top & bottom padding | `1.125rem` |
+| `--dense-theme-section-gap` | Vertical gap between sections & widgets | `1.125rem` |
 | `--dense-theme-cell-py` | Table row vertical padding | `0.45rem` |
 | `--dense-theme-cell-px` | Table cell horizontal padding | `0.625rem` |
 | `--dense-theme-control-py` | Button & input vertical padding | `0.375rem` |
@@ -119,6 +147,7 @@ Override any token via `->tokens([...])` on the plugin or directly inside CSS af
 | `--dense-theme-topbar-h` | Topbar height | `3.25rem` |
 | `--dense-theme-radius-card` | Cards, sections, tables, modals | `0.625rem` |
 | `--dense-theme-radius-control` | Buttons, inputs, tabs, sidebar items | `0.4375rem` |
+| `--dense-theme-stripe-bg` | Even table row stripe tint | `transparent` |
 
 To verify the stylesheet loaded cleanly in your browser console:
 
