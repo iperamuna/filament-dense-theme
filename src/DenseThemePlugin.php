@@ -6,6 +6,7 @@ use Closure;
 use Filament\Contracts\Plugin;
 use Filament\Panel;
 use Filament\Support\Enums\Width;
+use Filament\Tables\Enums\PaginationMode;
 use Filament\Tables\Table;
 use Filament\View\PanelsRenderHook;
 
@@ -18,6 +19,16 @@ class DenseThemePlugin implements Plugin
     protected bool $collapsibleSidebar = true;
 
     protected ?int $defaultPaginationPageOption = 25;
+
+    protected bool $simplePagination = false;
+
+    protected bool $deferTableLoading = false;
+
+    protected ?string $searchDebounce = '500ms';
+
+    protected bool $enableSpa = true;
+
+    protected bool $spaPrefetch = true;
 
     /**
      * Optional token overrides applied dynamically on `.fi-body` in both light and dark modes.
@@ -79,6 +90,35 @@ class DenseThemePlugin implements Plugin
         return $this;
     }
 
+    public function simplePagination(bool $condition = true): static
+    {
+        $this->simplePagination = $condition;
+
+        return $this;
+    }
+
+    public function deferTableLoading(bool $condition = true): static
+    {
+        $this->deferTableLoading = $condition;
+
+        return $this;
+    }
+
+    public function searchDebounce(?string $debounce = '500ms'): static
+    {
+        $this->searchDebounce = $debounce;
+
+        return $this;
+    }
+
+    public function spaMode(bool $condition = true, bool $prefetch = true): static
+    {
+        $this->enableSpa = $condition;
+        $this->spaPrefetch = $prefetch;
+
+        return $this;
+    }
+
     /**
      * Override one or more CSS theme tokens (e.g. '--dense-theme-cell-py' => '0.4rem').
      *
@@ -104,6 +144,10 @@ class DenseThemePlugin implements Plugin
 
     public function register(Panel $panel): void
     {
+        if ($this->enableSpa && !$panel->hasSpaMode()) {
+            $panel->spa(hasPrefetching: $this->spaPrefetch);
+        }
+
         if ($this->maxContentWidth !== null) {
             $panel->maxContentWidth($this->maxContentWidth);
         }
@@ -141,9 +185,33 @@ class DenseThemePlugin implements Plugin
 
     public function boot(Panel $panel): void
     {
-        if ($this->defaultPaginationPageOption !== null) {
-            $pageSize = $this->defaultPaginationPageOption;
-            Table::configureUsing(fn (Table $table): Table => $table->defaultPaginationPageOption($pageSize));
+        $pageSize = $this->defaultPaginationPageOption;
+        $simplePagination = $this->simplePagination;
+        $deferTableLoading = $this->deferTableLoading;
+        $searchDebounce = $this->searchDebounce;
+
+        if ($pageSize === null && !$simplePagination && !$deferTableLoading && $searchDebounce === null) {
+            return;
         }
+
+        Table::configureUsing(function (Table $table) use ($pageSize, $simplePagination, $deferTableLoading, $searchDebounce): Table {
+            if ($pageSize !== null) {
+                $table->defaultPaginationPageOption($pageSize);
+            }
+
+            if ($simplePagination) {
+                $table->paginationMode(PaginationMode::Simple);
+            }
+
+            if ($deferTableLoading) {
+                $table->deferLoading();
+            }
+
+            if ($searchDebounce !== null) {
+                $table->searchDebounce($searchDebounce);
+            }
+
+            return $table;
+        });
     }
 }

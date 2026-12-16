@@ -79,11 +79,15 @@ public function panel(Panel $panel): Panel
 
 ```php
 DenseThemePlugin::make()
-    ->fullWidth(true)             // Use Width::Full content width (default: true)
-    ->sidebarWidth('15.75rem')    // Narrower desktop sidebar (default: '15.75rem')
-    ->collapsibleSidebar(true)    // Desktop collapsible icon sidebar (default: true)
-    ->defaultPageSize(25)         // Default table rows per page (null to keep Filament default)
-    ->ultraDense();               // Optional extra-tight preset
+    ->fullWidth(true)                 // Use Width::Full content width (default: true)
+    ->sidebarWidth('15.75rem')        // Narrower desktop sidebar (default: '15.75rem')
+    ->collapsibleSidebar(true)        // Desktop collapsible icon sidebar (default: true)
+    ->defaultPageSize(25)             // Default table rows per page (null to keep Filament default)
+    ->spaMode(true, prefetch: true)   // Enable SPA mode with hover prefetching if not set
+    ->searchDebounce('500ms')         // Debounce table search inputs
+    ->simplePagination(false)         // Set true to skip COUNT(*) queries on huge tables
+    ->deferTableLoading(false)        // Set true to defer initial table SQL until loaded
+    ->ultraDense();                   // Optional extra-tight density tokens
 ```
 
 ### Customizing CSS Tokens

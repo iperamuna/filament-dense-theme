@@ -5,6 +5,13 @@ All notable changes to `filament-dense-theme` will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [v1.0.1] - 2026-12-17
+
+### Added & Improved
+
+- Added safe Filament v5 rendering speedups in `DenseThemePlugin`: `->spaMode(bool, prefetch)`, `->searchDebounce(?string)`, opt-in `->simplePagination(bool)` (skips `COUNT(*)`), and opt-in `->deferTableLoading(bool)`.
+- Improved CSS paint/layout performance by replacing `backdrop-filter` blur on sticky topbars and applying `contain: layout style` on stat cards and sections plus `text-rendering: optimizeSpeed` on table rows.
+
 ## [v1.0.0] - 2026-12-17
 
 ### Added
