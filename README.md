@@ -96,8 +96,9 @@ DenseThemePlugin::make()
     ->topbarHeight('52px')            // Sticky topbar height
     ->sidebarWidth('15.75rem')        // Narrower desktop sidebar (default: '15.75rem')
     ->collapsibleSidebar(true)        // Desktop collapsible icon sidebar (default: true)
-    ->cardRadius('10px')              // Card, table & modal corner radius
-    ->controlRadius('7px')            // Button, input & tab corner radius
+    ->cardRadius('10px')              // Table, card, section & modal corner radius
+    ->controlRadius('7px')            // Field, input, button & tab corner radius
+    ->badgeRadius('6px')              // Badge corner radius (use '9999px' for full pills)
     ->stripedRows(false)              // Subtle alternating table row tint (light & dark safe)
     ->defaultPageSize(25)             // Default table rows per page (null to keep Filament default)
     ->spaMode(true, prefetch: true)   // Enable SPA mode with hover prefetching if not set
@@ -145,8 +146,9 @@ Override any token via `->tokens([...])` on the plugin or directly inside CSS af
 | `--dense-theme-control-py` | Button & input vertical padding | `0.375rem` |
 | `--dense-theme-card-p` | Section, card, and widget padding | `1rem` |
 | `--dense-theme-topbar-h` | Topbar height | `3.25rem` |
-| `--dense-theme-radius-card` | Cards, sections, tables, modals | `0.625rem` |
-| `--dense-theme-radius-control` | Buttons, inputs, tabs, sidebar items | `0.4375rem` |
+| `--dense-theme-radius-card` | Tables, cards, sections, modals, dropdowns | `0.625rem` |
+| `--dense-theme-radius-control` | Fields, inputs, buttons, tabs, sidebar items | `0.4375rem` |
+| `--dense-theme-radius-badge` | Status and count badges | `0.375rem` |
 | `--dense-theme-stripe-bg` | Even table row stripe tint | `transparent` |
 
 To verify the stylesheet loaded cleanly in your browser console:

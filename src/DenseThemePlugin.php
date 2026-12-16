@@ -52,6 +52,8 @@ class DenseThemePlugin implements Plugin
 
     protected string|Closure|null $controlRadius = null;
 
+    protected string|Closure|null $badgeRadius = null;
+
     protected bool|Closure $stripedRows = false;
 
     /**
@@ -220,6 +222,13 @@ class DenseThemePlugin implements Plugin
         return $this;
     }
 
+    public function badgeRadius(string|Closure|null $radius): static
+    {
+        $this->badgeRadius = $radius;
+
+        return $this;
+    }
+
     public function stripedRows(bool|Closure $condition = true): static
     {
         $this->stripedRows = $condition;
@@ -347,6 +356,7 @@ class DenseThemePlugin implements Plugin
             '--dense-theme-topbar-h' => $this->resolveValue($this->topbarHeight),
             '--dense-theme-radius-card' => $this->resolveValue($this->cardRadius),
             '--dense-theme-radius-control' => $this->resolveValue($this->controlRadius),
+            '--dense-theme-radius-badge' => $this->resolveValue($this->badgeRadius),
         ];
 
         foreach ($mapped as $key => $val) {

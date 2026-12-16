@@ -143,27 +143,39 @@ class DenseThemeSchema
                 ->required(),
 
             Select::make("{$prefix}card_radius")
-                ->label('Card, Table & Modal Corner Radius')
+                ->label('Table, Card, Section & Modal Corner Radius')
                 ->options([
+                    '' => 'Preset Default (10px)',
                     '0px' => 'Sharp (0px)',
                     '4px' => 'Subtle (4px)',
                     '8px' => 'Snug (8px)',
                     '10px' => 'Smooth (10px)',
                     '14px' => 'Rounded (14px)',
                 ])
-                ->default('10px')
-                ->required(),
+                ->default(''),
 
             Select::make("{$prefix}control_radius")
-                ->label('Button, Input & Tab Corner Radius')
+                ->label('Field, Input, Button & Tab Corner Radius')
                 ->options([
+                    '' => 'Preset Default (7px)',
                     '0px' => 'Sharp (0px)',
                     '4px' => 'Subtle (4px)',
                     '7px' => 'Smooth (7px)',
-                    '10px' => 'Pill-ish (10px)',
+                    '10px' => 'Rounded (10px)',
+                    '9999px' => 'Full Pill (9999px)',
                 ])
-                ->default('7px')
-                ->required(),
+                ->default(''),
+
+            Select::make("{$prefix}badge_radius")
+                ->label('Badge Corner Radius')
+                ->options([
+                    '' => 'Preset Default (6px)',
+                    '0px' => 'Sharp (0px)',
+                    '4px' => 'Subtle (4px)',
+                    '6px' => 'Smooth (6px)',
+                    '9999px' => 'Pill (9999px)',
+                ])
+                ->default(''),
 
             Select::make("{$prefix}default_page_size")
                 ->label('Default Table Rows Per Page')
