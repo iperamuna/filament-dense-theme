@@ -1,0 +1,19 @@
+# Changelog
+
+All notable changes to `filament-dense-theme` will be documented in this file.
+
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
+and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## [v1.0.0] - 2026-12-17
+
+### Added
+
+- **Refined High-Density UI Theme (`resources/css/theme.css`)** for Filament v4/v5 across tables, controls, forms, sections, cards, widgets, sidebar, topbar, pagination, tabs, and modals on tablet/desktop while preserving mobile touch spacing.
+- **Smooth Light & Dark Mode Polish**: Subtle table row hover states, translucent hairline borders, frosted sticky topbar backdrop, uppercase compact sidebar group headers, active sidebar pill ring + highlight, and zero color/font lock-in.
+- **`DenseThemePlugin`** with fluent configuration:
+  - `->fullWidth(bool)` (`Width::Full`)
+  - `->sidebarWidth(?string)` & `->collapsibleSidebar(bool)`
+  - `->defaultPageSize(?int)` (`Table::configureUsing` default pagination)
+  - `->tokens(array)` & `->ultraDense()` runtime CSS token customization via `PanelsRenderHook::HEAD_END`.
+- **Publishable CSS Asset Tag**: `filament-dense-theme-assets`.

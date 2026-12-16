@@ -1,0 +1,127 @@
+# Filament Dense Theme
+
+[![Latest Version on Packagist](https://img.shields.io/packagist/v/iperamuna/filament-dense-theme.svg?style=flat-square)](https://packagist.org/packages/iperamuna/filament-dense-theme)
+[![Total Downloads](https://img.shields.io/packagist/dt/iperamuna/filament-dense-theme.svg?style=flat-square)](https://packagist.org/packages/iperamuna/filament-dense-theme)
+[![PHP Version](https://img.shields.io/packagist/php-v/iperamuna/filament-dense-theme.svg?style=flat-square)](https://packagist.org/packages/iperamuna/filament-dense-theme)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg?style=flat-square)](https://github.com/iperamuna/filament-dense-theme/blob/main/LICENSE)
+
+A refined, high-density theme and ergonomics plugin for **Filament v4** and **Filament v5** built for data-heavy operational, billing, and SaaS admin panels—supporting both **light mode** and **dark mode** out of the box without overriding your brand colors, fonts, or icons.
+
+## Features
+
+- **Higher Data Density Without Cramping** — Tightens table row heights, headers, controls, cards, widgets, modals, sidebar navigation, and topbar on tablet/desktop viewports while preserving Filament's comfortable mobile touch spacing.
+- **Smooth Light & Dark Mode Polish** — Adds adaptive hairline dividers, subtle table header & row hover tints, frosted sticky topbar backdrop, uppercase compact sidebar group headings, and soft primary-tinted active navigation pills that blend seamlessly with default Filament palettes or custom CSS surface tokens.
+- **Zero Brand Lock-In** — Works alongside any Filament color scheme or custom theme file.
+- **Ergonomic Panel Plugin (`DenseThemePlugin`)** — Optionally enables full-width content (`Width::Full`), sleek collapsible desktop sidebar (`15.75rem`), 25-row default table pagination, and runtime CSS token presets (`->ultraDense()`, `->tokens([...])`).
+
+## Requirements
+
+- PHP `^8.2` | `^8.3` | `^8.4`
+- Laravel `^11.0` | `^12.0` | `^13.0`
+- Filament `^4.0` | `^5.0`
+
+## Installation
+
+### 1. Require via Composer
+
+```bash
+composer require iperamuna/filament-dense-theme
+```
+
+If installing before Packagist syncs or directly from GitHub:
+
+```json
+{
+    "repositories": [
+        {
+            "type": "vcs",
+            "url": "https://github.com/iperamuna/filament-dense-theme.git"
+        }
+    ],
+    "require": {
+        "iperamuna/filament-dense-theme": "^1.0"
+    }
+}
+```
+
+### 2. Import the Theme Stylesheet
+
+Create or open your panel's custom theme stylesheet (e.g. `resources/css/filament/admin/theme.css` created with `php artisan make:filament-theme`) and import `filament-dense-theme` after Filament's base theme:
+
+```css
+@import '../../../../vendor/filament/filament/resources/css/theme.css';
+@import '../../../../vendor/iperamuna/filament-dense-theme/resources/css/theme.css';
+```
+
+Register your panel Vite theme (if not already registered) and rebuild assets:
+
+```bash
+npm run build
+```
+
+### 3. Register `DenseThemePlugin` on Your Panel
+
+```php
+use Iperamuna\FilamentDenseTheme\DenseThemePlugin;
+
+public function panel(Panel $panel): Panel
+{
+    return $panel
+        // ...
+        ->viteTheme('resources/css/filament/admin/theme.css')
+        ->plugin(DenseThemePlugin::make());
+}
+```
+
+## Configuration
+
+### Fluent Plugin Options
+
+```php
+DenseThemePlugin::make()
+    ->fullWidth(true)             // Use Width::Full content width (default: true)
+    ->sidebarWidth('15.75rem')    // Narrower desktop sidebar (default: '15.75rem')
+    ->collapsibleSidebar(true)    // Desktop collapsible icon sidebar (default: true)
+    ->defaultPageSize(25)         // Default table rows per page (null to keep Filament default)
+    ->ultraDense();               // Optional extra-tight preset
+```
+
+### Customizing CSS Tokens
+
+Override any token via `->tokens([...])` on the plugin or directly inside CSS after the import (applies cleanly to both light and dark modes):
+
+```css
+.fi-body {
+    --dense-theme-cell-py: 0.45rem;
+    --dense-theme-cell-px: 0.625rem;
+    --dense-theme-control-py: 0.375rem;
+    --dense-theme-card-p: 1rem;
+    --dense-theme-topbar-h: 3.25rem;
+    --dense-theme-radius-card: 0.625rem;
+    --dense-theme-radius-control: 0.4375rem;
+}
+```
+
+| Token | Controls | Default |
+| --- | --- | --- |
+| `--dense-theme-cell-py` | Table row vertical padding | `0.45rem` |
+| `--dense-theme-cell-px` | Table cell horizontal padding | `0.625rem` |
+| `--dense-theme-control-py` | Button & input vertical padding | `0.375rem` |
+| `--dense-theme-card-p` | Section, card, and widget padding | `1rem` |
+| `--dense-theme-topbar-h` | Topbar height | `3.25rem` |
+| `--dense-theme-radius-card` | Cards, sections, tables, modals | `0.625rem` |
+| `--dense-theme-radius-control` | Buttons, inputs, tabs, sidebar items | `0.4375rem` |
+
+To verify the stylesheet loaded cleanly in your browser console:
+
+```js
+getComputedStyle(document.body).getPropertyValue('--dense-theme-layer-order')
+```
+
+## Changelog
+
+Please see [CHANGELOG](https://github.com/iperamuna/filament-dense-theme/blob/main/CHANGELOG.md) for recent changes.
+
+## License
+
+The MIT License (MIT). Please see [License File](https://github.com/iperamuna/filament-dense-theme/blob/main/LICENSE) for more information.

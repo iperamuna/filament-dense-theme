@@ -1,0 +1,40 @@
+{
+    "name": "iperamuna/filament-dense-theme",
+    "description": "A refined, high-density compact UI theme and panel ergonomics plugin for Filament v4/v5 with smooth light and dark mode support.",
+    "keywords": [
+        "laravel",
+        "filament",
+        "filament-plugin",
+        "filament-theme",
+        "dense-theme",
+        "compact-theme",
+        "theme"
+    ],
+    "homepage": "https://github.com/iperamuna/filament-dense-theme",
+    "license": "MIT",
+    "type": "library",
+    "authors": [
+        {
+            "name": "Indunil Peramuna"
+        }
+    ],
+    "require": {
+        "php": "^8.2 || ^8.3 || ^8.4",
+        "filament/filament": "^4.0 || ^5.0",
+        "illuminate/support": "^11.0 || ^12.0 || ^13.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "Iperamuna\\FilamentDenseTheme\\": "src/"
+        }
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "Iperamuna\\FilamentDenseTheme\\DenseThemeServiceProvider"
+            ]
+        }
+    },
+    "minimum-stability": "dev",
+    "prefer-stable": true
+}
